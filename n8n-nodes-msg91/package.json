@@ -1,0 +1,53 @@
+{
+  "name": "n8n-nodes-msg91",
+  "version": "0.1.0",
+  "description": "n8n community node for MSG91 — Send SMS, Send OTP, Verify OTP, Resend OTP (India)",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "msg91",
+    "sms",
+    "otp",
+    "india",
+    "automation",
+    "messaging"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/twinwaves/n8n-nodes-msg91",
+  "author": {
+    "name": "TwinWaves Digital",
+    "email": "hello@twinwaves.in"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/twinwaves/n8n-nodes-msg91.git"
+  },
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc && mkdir -p dist/nodes/Msg91 && cp nodes/Msg91/msg91.svg dist/nodes/Msg91/msg91.svg",
+    "dev": "tsc --watch",
+    "lint": "eslint nodes credentials --ext .ts",
+    "prepublishOnly": "npm run build"
+  },
+  "files": [
+    "dist",
+    "index.js"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/Msg91Api.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/Msg91/Msg91.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@types/node": "^18.16.0",
+    "n8n-workflow": "*",
+    "typescript": "^5.0.0"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}
